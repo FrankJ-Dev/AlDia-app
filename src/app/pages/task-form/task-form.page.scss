@@ -1,0 +1,28 @@
+.form-toolbar { --min-height: 76px; }
+.form-toolbar-row { display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+.back-button { --color: var(--aldia-ink); --background: #ebf0ec; --border-radius: 12px; width: 38px; height: 38px; margin: 0; font-size: 19px; }
+.eyebrow { margin: 0 0 4px; color: var(--aldia-muted); font-size: 9px; font-weight: 750; letter-spacing: .12em; }
+.form-toolbar h1 { margin: 0; color: var(--aldia-ink); font-size: 20px; font-weight: 750; letter-spacing: -.04em; }
+.form-shell { width: min(100%, 620px); margin: 0 auto; padding: 21px 22px 40px; }
+.form-section { min-width: 0; margin-bottom: 22px; }
+.field-label { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px 2px; color: var(--aldia-ink); font-size: 12px; font-weight: 700; }
+.field-label span { color: #a4afaa; font-size: 8px; font-weight: 700; letter-spacing: .08em; }
+.text-field { --background: #fff; --border-color: #e4eae6; --border-radius: 13px; --padding-start: 14px; --padding-end: 14px; --highlight-color-focused: var(--aldia-primary); display: block; min-height: 48px; border: 1px solid var(--border-color); border-radius: var(--border-radius); background: var(--background); color: var(--aldia-ink); font-size: 13px; }
+.text-field::part(native) { min-height: 46px; }
+.title-field { font-size: 14px; font-weight: 600; }
+.description-field { min-height: 94px; --padding-top: 12px; --padding-bottom: 12px; }
+.description-field::part(native) { min-height: 70px; }
+.select-field { display: flex; align-items: center; min-height: 48px; --placeholder-color: var(--aldia-ink); }
+.date-field { font-size: 13px; }
+.text-field.invalid { border-color: #db776d; }
+.field-error { margin: 5px 0 0 3px; color: #be5149; font-size: 10px; }
+.field-hint { display: flex; align-items: center; gap: 6px; margin: 7px 0 0 2px; color: var(--aldia-muted); font-size: 10px; }
+.field-hint ion-icon { font-size: 13px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 27px; padding-top: 17px; border-top: 1px solid var(--aldia-line); }
+.cancel-button { --color: var(--aldia-muted); font-size: 12px; }
+.save-button { --background: var(--aldia-primary); --border-radius: 13px; --box-shadow: 0 6px 15px rgba(47, 120, 100, .18); min-width: 145px; height: 44px; font-size: 12px; font-weight: 700; }
+.save-button ion-spinner { width: 17px; height: 17px; }
+.offline-note { display: flex; justify-content: center; align-items: center; gap: 7px; margin: 22px 0; color: var(--aldia-muted); font-size: 10px; }
+.offline-note ion-icon { color: var(--aldia-primary); font-size: 14px; }
+@media (max-width: 370px) { .form-shell { padding-inline: 16px; } .form-row { gap: 8px; } .select-field { font-size: 11px; } }

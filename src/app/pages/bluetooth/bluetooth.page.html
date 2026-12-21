@@ -1,0 +1,67 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="page-toolbar">
+    <div class="page-header-row">
+      <div><p class="eyebrow">CERCA DE TI</p><h1>Conectividad</h1></div>
+      <app-network-indicator></app-network-indicator>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <main class="page-shell bluetooth-shell">
+    <section class="bluetooth-hero">
+      <div class="bluetooth-orb"><ion-icon name="bluetooth"></ion-icon><span class="pulse pulse-one"></span><span class="pulse pulse-two"></span></div>
+      <div class="hero-copy"><span class="hero-label">ALDÍA · CONEXIÓN LOCAL</span><h2>Comparte cerca,<br>sin depender de internet.</h2><p>Busca periféricos BLE disponibles y conecta con dispositivos compatibles.</p></div>
+    </section>
+
+    <section class="connection-card" *ngIf="state$ | async as state">
+      <div class="connection-state">
+        <span class="state-light" [class.active]="state === 'ready'" [class.warning]="state === 'disabled' || state === 'error'"></span>
+        <div><strong>{{ stateLabel(state) }}</strong><p>{{ bluetooth.isNative ? 'Estado del adaptador BLE en este dispositivo' : 'La web no tiene acceso al escáner BLE nativo' }}</p></div>
+      </div>
+      @if (state === 'error') {
+        <ion-button class="enable-button" (click)="refreshState()">Reintentar</ion-button>
+      }
+      @if (connectedId$ | async; as connectedId) {
+        <ion-button class="stop-button" fill="outline" (click)="disconnect()">Desconectar · {{ connectedId }}</ion-button>
+      }
+      <ion-button *ngIf="state === 'disabled' && bluetooth.isAndroid" class="enable-button" (click)="enableBluetooth()">Activar Bluetooth</ion-button>
+      <ion-button *ngIf="state === 'ready'" class="scan-button" (click)="startScan()" [disabled]="scanning$ | async">
+        <ion-icon name="scan-outline" slot="start"></ion-icon>Buscar dispositivos
+      </ion-button>
+      <ion-button *ngIf="state === 'ready' && (scanning$ | async)" class="stop-button" fill="outline" (click)="stopScan()">Detener búsqueda</ion-button>
+    </section>
+
+    <div class="error-card" *ngIf="errorMessage" role="alert"><ion-icon name="warning-outline"></ion-icon><span>{{ errorMessage }}</span></div>
+
+    <section class="compatibility-note" *ngIf="!(bluetooth.isNative)">
+      <ion-icon name="phone-portrait-outline"></ion-icon>
+      <div><strong>Prueba en un Android físico</strong><p>BLE requiere hardware y permisos nativos. Esta vista web no simula dispositivos ni conexiones.</p></div>
+    </section>
+
+    <section class="devices-section" *ngIf="devices$ | async as devices">
+      <div class="devices-heading"><div><p class="eyebrow">ESCANEO REAL</p><h2>Dispositivos cercanos</h2></div><span class="device-count">{{ devices.length }}</span></div>
+      <div class="scan-progress" *ngIf="scanning$ | async"><span></span>Buscando señales BLE…</div>
+      <div class="device-list" *ngIf="devices.length; else noDevices">
+        <article class="device-card" *ngFor="let device of devices">
+          <div class="device-icon"><ion-icon name="hardware-chip-outline"></ion-icon></div>
+          <div class="device-info"><h3>{{ device.name }}</h3><p>{{ signalLabel(device.rssi) }}<span *ngIf="device.rssi !== null"> · {{ device.rssi }} dBm</span></p><small>{{ device.id }}</small></div>
+          <button *ngIf="(connectedId$ | async) !== device.id" class="connect-action" (click)="connect(device)">Conectar</button>
+          <span *ngIf="(connectedId$ | async) === device.id" class="connected-label"><ion-icon name="checkmark-circle"></ion-icon>Conectado</span>
+        </article>
+      </div>
+      <ng-template #noDevices>
+        <div class="empty-devices" *ngIf="(state$ | async) === 'ready'">
+          <div class="empty-device-icon"><ion-icon name="radio-outline"></ion-icon></div>
+          <h3>Aún no hay dispositivos</h3>
+          <p>Acércate a un periférico BLE activo e inicia una búsqueda.</p>
+        </div>
+      </ng-template>
+    </section>
+
+    <section class="transfer-note">
+      <div class="transfer-icon"><ion-icon name="swap-horizontal-outline"></ion-icon></div>
+      <div><strong>Intercambio de tareas</strong><p>El plugin actual actúa como central BLE. La conexión y el escaneo son reales; para transferir tareas entre dos teléfonos hace falta que el otro anuncie un servicio GATT de AlDía como periférico. Esa parte requiere un GATT server Android nativo y está documentada, no simulada.</p></div>
+    </section>
+  </main>
+</ion-content>

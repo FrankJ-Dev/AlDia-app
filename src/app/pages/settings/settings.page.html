@@ -1,0 +1,63 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="page-toolbar">
+    <div class="page-header-row">
+      <div><p class="eyebrow">A TU MANERA</p><h1>Perfil y ajustes</h1></div>
+      <app-network-indicator></app-network-indicator>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <main class="page-shell settings-shell" *ngIf="tasks$ | async as tasks">
+    <section class="profile-card">
+      @let name = (preferences.preferences$ | async)?.name ?? '';
+      <div class="profile-avatar">{{ name.slice(0, 1).toUpperCase() }}</div>
+      <div><span class="profile-label">TU ESPACIO PERSONAL</span><strong>{{ name }}</strong><p>Organiza, prioriza y avanza.</p></div>
+      <span class="profile-sparkle">✦</span>
+    </section>
+
+    <section class="settings-section">
+      <p class="section-label">INFORMACIÓN PERSONAL</p>
+      @if (preferences.readError) {
+        <p role="alert">{{ preferences.readError }}</p>
+        <ion-button (click)="retryProfile()">Reintentar</ion-button>
+      } @else {
+      <form class="settings-card profile-form" [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+        <label for="profile-name">¿Cómo te llamamos?</label>
+        <div class="name-control"><ion-input id="profile-name" formControlName="name" maxlength="32" placeholder="Tu nombre"></ion-input><ion-button type="submit" fill="clear" aria-label="Guardar nombre"><ion-icon name="checkmark-outline" slot="icon-only"></ion-icon></ion-button></div>
+        @if (profileForm.controls.name.touched && profileForm.controls.name.invalid) {
+          <p class="field-error" role="alert">Escribe un nombre de 1 a 32 caracteres. No puede contener solo espacios.</p>
+        }
+        @if (profileError) { <p class="field-error" role="alert">{{ profileError }}</p> }
+      </form>
+      }
+    </section>
+
+    <section class="settings-section">
+      <p class="section-label">ALDÍA EN ESTE DISPOSITIVO</p>
+      @let state = taskService.state$ | async;
+      @if (state === 'error') {
+        <p role="alert">No se pudieron leer las tareas.</p>
+        <ion-button (click)="taskService.load()">Reintentar</ion-button>
+      } @else if (state === 'loading') {
+        <p role="status">Cargando tareas…</p>
+      } @else {
+      <article class="settings-card storage-card">
+        <div class="storage-icon"><ion-icon name="layers-outline"></ion-icon></div>
+        <div class="storage-copy"><strong>{{ tasks.length }} {{ tasks.length === 1 ? 'tarea guardada' : 'tareas guardadas' }}</strong><p>Almacenamiento local · No requiere internet</p></div>
+        <ion-icon class="local-check" name="checkmark-circle"></ion-icon>
+      </article>
+      <button class="settings-action danger-action" type="button" (click)="confirmClearData()">
+        <span class="action-icon"><ion-icon name="trash-outline"></ion-icon></span><span class="action-copy"><strong>Borrar todas las tareas</strong><small>Elimina los datos guardados localmente</small></span><ion-icon class="action-chevron" name="chevron-forward-outline"></ion-icon>
+      </button>
+      @if (clearError) { <p role="alert">{{ clearError }}</p> }
+      }
+    </section>
+
+    <section class="settings-section about-section">
+      <p class="section-label">ACERCA DE</p>
+      <article class="settings-card about-card"><div class="about-logo">a<span>.</span></div><div><strong>AlDía</strong><p>Primer avance académico · Versión 0.1.0</p></div></article>
+      <p class="privacy-note"><ion-icon name="shield-checkmark-outline"></ion-icon> Tus tareas permanecen en este dispositivo. No se envían a ningún servidor.</p>
+    </section>
+  </main>
+</ion-content>

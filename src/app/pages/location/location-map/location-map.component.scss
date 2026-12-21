@@ -1,0 +1,43 @@
+.map {
+  height: 320px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ion-color-light);
+  z-index: 0;
+}
+
+.picking { cursor: crosshair; }
+
+.card {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--ion-color-light-shade);
+  border-radius: 12px;
+}
+
+.map-actions, .controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.map-actions { margin-top: 0.5rem; }
+
+button, input {
+  min-height: 44px;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+}
+
+button {
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+}
+
+button:disabled { opacity: 0.55; }
+input { width: 7rem; margin-inline: 0.5rem; }
+.legend::before { content: ''; display: inline-block; width: 1rem; margin-inline-end: 0.25rem; vertical-align: middle; }
+.accuracy::before { border-top: 2px solid #1d4ed8; }
+.geofence::before { border-top: 2px dashed #b45309; }
+

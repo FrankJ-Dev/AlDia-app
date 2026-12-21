@@ -1,0 +1,37 @@
+.settings-shell { padding-top: 14px; padding-bottom: 36px; }
+.eyebrow { margin: 0 0 5px; color: var(--aldia-muted); font-size: 9px; font-weight: 750; letter-spacing: .12em; }
+.profile-card { position: relative; display: flex; align-items: center; gap: 13px; overflow: hidden; min-height: 105px; padding: 18px; border-radius: 19px; background: linear-gradient(115deg, #e5f0e9, #edf4ef); }
+.profile-avatar { display: grid; place-items: center; flex: 0 0 52px; width: 52px; height: 52px; border: 3px solid rgba(255,255,255,.82); border-radius: 17px; color: #fff; background: var(--aldia-primary); box-shadow: 0 5px 13px rgba(47,120,100,.18); font-size: 21px; font-weight: 750; }
+.profile-card > div:nth-child(2) { position: relative; z-index: 1; display: flex; flex-direction: column; }
+.profile-label { color: #718e81; font-size: 8px; font-weight: 750; letter-spacing: .1em; }
+.profile-card strong { margin-top: 4px; color: var(--aldia-ink); font-size: 17px; font-weight: 750; }
+.profile-card p { margin: 3px 0 0; color: var(--aldia-muted); font-size: 10px; }
+.profile-sparkle { position: absolute; right: 15px; bottom: -27px; color: rgba(47,120,100,.1); font-size: 100px; }
+.settings-section { margin-top: 25px; }
+.section-label { margin: 0 0 9px 2px; color: #8d9993; font-size: 9px; font-weight: 750; letter-spacing: .11em; }
+.settings-card { border: 1px solid var(--aldia-line); border-radius: 16px; background: #fff; }
+.profile-form { padding: 14px; }
+.profile-form label { display: block; margin: 0 0 7px; color: var(--aldia-ink); font-size: 11px; font-weight: 650; }
+.name-control { display: flex; align-items: center; min-height: 42px; padding-left: 11px; border: 1px solid #e6ece8; border-radius: 11px; background: #fbfcfb; }
+.name-control ion-input { --padding-start: 0; color: var(--aldia-ink); font-size: 12px; }
+.name-control ion-button { --color: var(--aldia-primary); margin: 0 3px 0 0; font-size: 17px; }
+.field-error { margin: 5px 0 0; color: #bd554b; font-size: 10px; }
+.storage-card { display: flex; align-items: center; gap: 11px; padding: 13px; }
+.storage-icon { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 12px; color: var(--aldia-primary); background: #e7f1eb; font-size: 17px; }
+.storage-copy { flex: 1; }
+.storage-copy strong, .action-copy strong { color: var(--aldia-ink); font-size: 11px; }
+.storage-copy p { margin: 4px 0 0; color: var(--aldia-muted); font-size: 9px; }
+.local-check { color: #4a9a75; font-size: 17px; }
+.settings-action { display: flex; align-items: center; width: 100%; gap: 11px; margin-top: 9px; padding: 13px; border: 1px solid var(--aldia-line); border-radius: 15px; background: #fff; text-align: left; cursor: pointer; }
+.action-icon { display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 12px; color: #be6d5f; background: #fbefec; font-size: 16px; }
+.action-copy { display: flex; flex: 1; flex-direction: column; gap: 4px; }
+.action-copy small { color: var(--aldia-muted); font-size: 9px; }
+.action-chevron { color: #a4afaa; font-size: 14px; }
+.danger-action:active { background: #fff9f7; }
+.about-card { display: flex; align-items: center; gap: 11px; padding: 13px; }
+.about-logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; color: #fff; background: var(--aldia-primary); font-size: 19px; font-weight: 850; }
+.about-logo span { color: #d7eddf; }
+.about-card strong { color: var(--aldia-ink); font-size: 11px; }
+.about-card p { margin: 4px 0 0; color: var(--aldia-muted); font-size: 9px; }
+.privacy-note { display: flex; align-items: flex-start; gap: 7px; margin: 12px 3px; color: var(--aldia-muted); font-size: 9px; line-height: 1.5; }
+.privacy-note ion-icon { flex: 0 0 auto; color: var(--aldia-primary); font-size: 14px; }

@@ -1,0 +1,17 @@
+<article class="task-card" [class.is-complete]="task.completed" [class.priority-high]="task.priority === 'high'">
+  <button class="check-button" type="button" (click)="toggle.emit()" [attr.aria-label]="task.completed ? 'Marcar como pendiente' : 'Marcar como completada'">
+    <ion-icon [name]="task.completed ? 'checkmark-circle' : 'ellipse-outline'"></ion-icon>
+  </button>
+  <div class="task-copy" (click)="edit.emit()" (keydown.enter)="edit.emit()" tabindex="0" role="button">
+    <h3>{{ task.title }}</h3>
+    <p class="task-meta">
+      <span>{{ task.category }}</span>
+      <span class="meta-separator">·</span>
+      <span>{{ formattedDueDate }}</span>
+    </p>
+  </div>
+  <span class="priority-marker" [class]="'priority-marker ' + task.priority" [attr.aria-label]="'Prioridad ' + task.priority"></span>
+  <ion-button class="more-button" fill="clear" size="small" (click)="remove.emit()" aria-label="Eliminar tarea">
+    <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+  </ion-button>
+</article>

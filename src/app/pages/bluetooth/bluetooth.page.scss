@@ -1,0 +1,53 @@
+.bluetooth-shell { padding-top: 15px; padding-bottom: 35px; }
+.eyebrow { margin: 0 0 5px; color: var(--aldia-muted); font-size: 9px; font-weight: 750; letter-spacing: .12em; }
+.bluetooth-hero { position: relative; display: flex; align-items: center; gap: 20px; overflow: hidden; min-height: 180px; padding: 22px 18px; border-radius: 22px; background: #e7f1ec; }
+.bluetooth-orb { position: relative; display: grid; place-items: center; flex: 0 0 80px; width: 80px; height: 80px; border: 1px solid rgba(47,120,100,.13); border-radius: 50%; color: var(--aldia-primary); background: rgba(255,255,255,.82); font-size: 31px; }
+.pulse { position: absolute; inset: -10px; border: 1px solid rgba(47,120,100,.13); border-radius: 50%; }
+.pulse-two { inset: -20px; opacity: .7; }
+.hero-copy { position: relative; z-index: 1; }
+.hero-label { color: #638779; font-size: 8px; font-weight: 750; letter-spacing: .12em; }
+.hero-copy h2 { margin: 7px 0 6px; color: var(--aldia-ink); font-size: 20px; font-weight: 750; letter-spacing: -.045em; line-height: 1.15; }
+.hero-copy p { max-width: 235px; margin: 0; color: var(--aldia-muted); font-size: 11px; line-height: 1.45; }
+.connection-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 15px; padding: 16px; border: 1px solid var(--aldia-line); border-radius: 17px; background: #fff; }
+.connection-state { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.state-light { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; background: #aab4af; }
+.state-light.active { background: #3a9a70; box-shadow: 0 0 0 4px rgba(58,154,112,.12); }
+.state-light.warning { background: #e0a044; box-shadow: 0 0 0 4px rgba(224,160,68,.13); }
+.connection-state strong { color: var(--aldia-ink); font-size: 11px; }
+.connection-state p { margin: 3px 0 0; color: var(--aldia-muted); font-size: 9px; line-height: 1.35; }
+.enable-button, .scan-button, .stop-button { --border-radius: 11px; height: 37px; margin: 0; white-space: nowrap; font-size: 10px; font-weight: 700; }
+.enable-button, .scan-button { --background: var(--aldia-primary); --box-shadow: none; }
+.scan-button ion-icon { font-size: 15px; }
+.stop-button { --color: var(--aldia-primary); --border-color: #b7d0c4; }
+.error-card { display: flex; align-items: flex-start; gap: 9px; margin-top: 12px; padding: 12px 13px; border: 1px solid #f1d4c9; border-radius: 13px; color: #91483b; background: #fff4ef; font-size: 11px; line-height: 1.45; }
+.error-card ion-icon { flex: 0 0 auto; margin-top: 1px; font-size: 16px; }
+.compatibility-note { display: flex; gap: 12px; margin-top: 13px; padding: 14px; border-radius: 15px; color: #526d62; background: #eff4f1; }
+.compatibility-note > ion-icon { flex: 0 0 auto; color: var(--aldia-primary); font-size: 19px; }
+.compatibility-note strong { font-size: 11px; }
+.compatibility-note p { margin: 4px 0 0; color: var(--aldia-muted); font-size: 10px; line-height: 1.5; }
+.devices-section { margin-top: 27px; }
+.devices-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 11px; }
+.devices-heading h2 { margin: 0; color: var(--aldia-ink); font-size: 17px; font-weight: 740; letter-spacing: -.035em; }
+.device-count { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 9px; color: var(--aldia-primary); background: #e6f0eb; font-size: 10px; font-weight: 750; }
+.scan-progress { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--aldia-primary); font-size: 10px; }
+.scan-progress span { width: 7px; height: 7px; border-radius: 50%; background: var(--aldia-primary); animation: blink 1.2s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .25; transform: scale(.7); } }
+.device-list { display: grid; gap: 8px; }
+.device-card { display: flex; align-items: center; gap: 10px; min-height: 74px; padding: 11px; border: 1px solid var(--aldia-line); border-radius: 15px; background: #fff; }
+.device-icon { display: grid; place-items: center; flex: 0 0 38px; width: 38px; height: 38px; border-radius: 12px; color: var(--aldia-primary); background: #e9f2ed; font-size: 19px; }
+.device-info { flex: 1; min-width: 0; }
+.device-info h3 { overflow: hidden; margin: 0; color: var(--aldia-ink); font-size: 11px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.device-info p { margin: 4px 0 2px; color: var(--aldia-muted); font-size: 9px; }
+.device-info small { display: block; overflow: hidden; color: #aab4af; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.connect-action { padding: 8px 10px; border: 0; border-radius: 9px; color: #fff; background: var(--aldia-primary); font-size: 9px; font-weight: 700; cursor: pointer; }
+.connected-label { display: flex; align-items: center; gap: 4px; color: var(--aldia-primary); font-size: 9px; font-weight: 700; white-space: nowrap; }
+.connected-label ion-icon { font-size: 14px; }
+.empty-devices { display: flex; flex-direction: column; align-items: center; padding: 21px 14px; border: 1px dashed #d5e0da; border-radius: 16px; text-align: center; }
+.empty-device-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 9px; border-radius: 14px; color: #759789; background: #edf4f0; font-size: 20px; }
+.empty-devices h3 { margin: 0; color: var(--aldia-ink); font-size: 12px; }
+.empty-devices p { max-width: 240px; margin: 5px 0 0; color: var(--aldia-muted); font-size: 10px; line-height: 1.45; }
+.transfer-note { display: flex; gap: 11px; margin-top: 18px; padding: 14px; border: 1px solid #e8ede9; border-radius: 15px; background: #fff; }
+.transfer-icon { display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; border-radius: 10px; color: #9a7a48; background: #f7f0e2; font-size: 16px; }
+.transfer-note strong { color: var(--aldia-ink); font-size: 10px; }
+.transfer-note p { margin: 4px 0 0; color: var(--aldia-muted); font-size: 9px; line-height: 1.5; }
+@media (max-width: 380px) { .bluetooth-hero { gap: 14px; padding-inline: 14px; } .bluetooth-orb { flex-basis: 65px; width: 65px; height: 65px; font-size: 26px; } .hero-copy h2 { font-size: 17px; } .connection-card { align-items: flex-start; flex-direction: column; } }

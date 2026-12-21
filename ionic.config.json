@@ -1,0 +1,7 @@
+{
+  "name": "AlDia",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

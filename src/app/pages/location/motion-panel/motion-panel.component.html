@@ -1,0 +1,37 @@
+<section class="panel" aria-label="Acelerómetro">
+  <h2>Acelerómetro</h2>
+  <p>Mueve el dispositivo para ver la aceleración. Al salir de esta sección, se detiene la medición.</p>
+
+  @if (state$ | async; as state) {
+    <p class="status" role="status">{{ statuses[state.status] }}</p>
+    @if (state.error) {
+      <p class="notice" role="alert">{{ errors[state.error] }}</p>
+    }
+
+    @for (source of sources; track source.key) {
+      <div class="reading">
+        <h3>{{ source.label }}</h3>
+        <dl>
+          @for (measure of measures; track measure.key) {
+            @let value = state.reading?.[source.key]?.[measure.key] ?? null;
+            <div>
+              <dt>{{ measure.label }}</dt>
+              <dd>{{ value === null ? 'No disponible' : (value | number:'1.0-2') + ' m/s²' }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+    }
+
+    @if (state.status === 'idle') {
+      <ion-button expand="block" [disabled]="!active" (click)="start()">
+        {{ state.error ? 'Reintentar sensor' : 'Iniciar sensor' }}
+      </ion-button>
+    } @else {
+      <ion-button expand="block" fill="outline" [disabled]="state.status === 'stopping'" (click)="stop()">
+        {{ state.status === 'cleanup' ? 'Reintentar detención' : 'Detener sensor' }}
+      </ion-button>
+    }
+    <p class="privacy">AlDía no guarda un historial de estas mediciones.</p>
+  }
+</section>

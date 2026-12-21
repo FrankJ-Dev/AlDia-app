@@ -1,0 +1,50 @@
+<section aria-label="Mapa">
+  <div #mapContainer class="map" role="region" aria-label="Mapa de ubicación"
+    [class.picking]="picking"></div>
+  <div role="status">
+    @if (tileStatus() === 'loading') { <p>Cargando mapa…</p> }
+    @if (tileStatus() === 'error') { <p>No se pudieron cargar las teselas del mapa.</p> }
+  </div>
+  <div class="map-actions">
+    <button type="button" (click)="recenter()" [disabled]="!current">Recentrar mapa</button>
+    <span class="legend accuracy">Precisión</span>
+    <span class="legend geofence">Geocerca</span>
+  </div>
+</section>
+
+<section class="card" aria-label="Geocerca simulada">
+  @let config = geofence.config;
+  <h2>Geocerca simulada</h2>
+  <p>Funciona con las lecturas de esta pantalla, no en segundo plano.</p>
+  <div class="controls">
+    <button type="button" [disabled]="!current" (click)="useCurrent()">Usar ubicación actual</button>
+    <button type="button" [attr.aria-pressed]="picking" (click)="picking = !picking">
+      {{ picking ? 'Cancelar selección' : 'Elegir centro en el mapa' }}
+    </button>
+  </div>
+  @if (picking) { <p role="status">Toca un punto del mapa para establecer el centro.</p> }
+  @if (config.center; as center) {
+    <p>Centro: {{ center.latitude.toFixed(6) }}°, {{ center.longitude.toFixed(6) }}°</p>
+  } @else { <p>Centro sin definir</p> }
+
+  <label for="geofence-radius">Radio (m)</label>
+  <input #radius id="geofence-radius" type="number" step="any" inputmode="decimal"
+    [value]="config.radius" [attr.aria-invalid]="invalidRadius"
+    [attr.aria-describedby]="invalidRadius ? 'geofence-radius-error' : null"
+    (input)="updateRadius(radius.valueAsNumber)">
+  @if (invalidRadius) {
+    <p id="geofence-radius-error" role="alert">Introduce un radio mayor que 0 m. Se conserva el último radio válido.</p>
+  }
+  <button type="button" [disabled]="!config.center || (invalidRadius && !config.enabled)" (click)="toggleFence()">
+    {{ config.enabled ? 'Desactivar geocerca' : 'Activar geocerca' }}
+  </button>
+  <div role="status">
+    <p>{{ config.enabled ? statusLabel[result.status] : 'Geocerca desactivada' }}</p>
+    @if (config.enabled) {
+      <p>Distancia al centro: {{ result.distance === null ? 'No disponible' : result.distance.toFixed(0) + ' m' }}</p>
+    }
+  </div>
+</section>
+
+<ion-toast [isOpen]="toast() !== null" [message]="toast() ?? ''" [duration]="3500"
+  position="top" (didDismiss)="dismissToast()"></ion-toast>

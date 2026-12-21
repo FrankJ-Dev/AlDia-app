@@ -1,0 +1,28 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import "leaflet/dist/leaflet.css";
+
+* { box-sizing: border-box; }
+html, body { min-width: 320px; background: var(--aldia-bg); }
+body { color: var(--aldia-ink); font-family: var(--ion-font-family); -webkit-font-smoothing: antialiased; }
+ion-app { background: var(--aldia-bg); }
+ion-content { --background: var(--aldia-bg); }
+ion-toolbar { --min-height: 58px; }
+ion-button { text-transform: none; }
+ion-item { --inner-border-width: 0; }
+ion-alert { --backdrop-opacity: .3; }
+
+.page-toolbar { --background: var(--aldia-bg); }
+.page-toolbar ion-title { color: var(--aldia-ink); font-size: 18px; font-weight: 700; }
+.page-header-row { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0 20px; }
+.page-header-row h1 { margin: 0; color: var(--aldia-ink); font-size: 22px; font-weight: 750; letter-spacing: -.04em; }
+.page-header-actions { display: flex; align-items: center; gap: 12px; }
+
+@media (min-width: 760px) {
+  ion-content::part(scroll) { padding-bottom: 24px; }
+}

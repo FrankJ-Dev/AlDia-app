@@ -1,0 +1,45 @@
+.page-shell {
+  width: min(100%, 720px);
+  margin: auto;
+  padding: 16px clamp(12px, 5vw, 21px) 32px;
+  color: var(--aldia-ink);
+}
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--aldia-primary-dark);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .1em;
+}
+ion-segment { margin-bottom: 14px; }
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 16px;
+  border-radius: 22px;
+  background: #e7f1ec;
+}
+.intro ion-icon {
+  flex: none;
+  font-size: 28px;
+  color: var(--aldia-primary);
+}
+h2 { margin: 0; font-size: 19px; letter-spacing: -.03em; }
+p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; }
+.card {
+  margin: 14px 0;
+  padding: 16px;
+  border-radius: 17px;
+  background: var(--aldia-surface);
+  border: 1px solid var(--aldia-line);
+}
+dl { margin: 0; font-size: 14px; }
+dl div { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 9px 0; }
+dl div + div { border-top: 1px solid var(--aldia-line); }
+dd { margin: 0 0 0 auto; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tracking { color: var(--aldia-primary-dark); font-weight: 650; }
+ion-spinner { height: 16px; vertical-align: middle; }
+.notice { padding: 14px; color: #754107; background: #fff3db; border-radius: 14px; }
+ion-button { --border-radius: 14px; min-height: 46px; margin: 10px 0; }
+.privacy { text-align: center; color: var(--aldia-primary-dark); font-size: 13px; }

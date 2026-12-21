@@ -1,0 +1,48 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="page-toolbar">
+    <div class="page-header-row">
+      <div><p class="eyebrow">TODO EN UN SOLO LUGAR</p><h1>Mis tareas</h1></div>
+      <div class="page-header-actions"><app-network-indicator></app-network-indicator><ion-button fill="clear" class="header-add" (click)="addTask()" aria-label="Añadir tarea"><ion-icon name="add-outline" slot="icon-only"></ion-icon></ion-button></div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <main class="page-shell tasks-shell" *ngIf="tasks$ | async as tasks">
+    @let state = taskService.state$ | async;
+    @if (state === 'error') {
+      <div class="empty-state" role="alert">No se pudieron leer las tareas.
+        <ion-button (click)="taskService.load()">Reintentar</ion-button>
+      </div>
+    } @else if (state === 'loading') {
+      <p role="status">Cargando tareas…</p>
+    } @else {
+    <section class="task-intro">
+      <p>Un poco de claridad para avanzar con intención.</p>
+      <div class="task-count">{{ count(tasks, 'pending') }} <span>{{ count(tasks, 'pending') === 1 ? 'pendiente' : 'pendientes' }}</span></div>
+    </section>
+
+    <ion-segment [(ngModel)]="filter" class="task-filter" mode="md" aria-label="Filtrar tareas">
+      <ion-segment-button value="all"><ion-label>Todas <span>{{ count(tasks, 'all') }}</span></ion-label></ion-segment-button>
+      <ion-segment-button value="pending"><ion-label>Pendientes <span>{{ count(tasks, 'pending') }}</span></ion-label></ion-segment-button>
+      <ion-segment-button value="completed"><ion-label>Hechas <span>{{ count(tasks, 'completed') }}</span></ion-label></ion-segment-button>
+    </ion-segment>
+
+    <section class="tasks-list" *ngIf="filtered(tasks).length; else noTasks">
+      <app-task-card *ngFor="let task of filtered(tasks)" [task]="task"
+        (toggle)="actions.toggle(task.id)"
+        (edit)="openTask(task)"
+        (remove)="actions.confirmRemove(task)"></app-task-card>
+    </section>
+
+    <ng-template #noTasks>
+      <div class="empty-state task-empty">
+        <div class="empty-illustration"><ion-icon [name]="filter === 'completed' ? 'checkmark-done-outline' : 'leaf-outline'"></ion-icon></div>
+        <h2>{{ filter === 'completed' ? 'Aún no hay tareas hechas' : filter === 'pending' ? 'Todo al día' : 'Empieza con una tarea' }}</h2>
+        <p>{{ filter === 'completed' ? 'Las tareas que completes aparecerán aquí.' : filter === 'pending' ? 'No tienes tareas pendientes. Disfruta el momento.' : 'Anota eso que tienes en mente y libéralo de tu cabeza.' }}</p>
+        <ion-button *ngIf="filter !== 'completed'" class="primary-button" (click)="addTask()">Crear una tarea</ion-button>
+      </div>
+    </ng-template>
+    }
+  </main>
+</ion-content>

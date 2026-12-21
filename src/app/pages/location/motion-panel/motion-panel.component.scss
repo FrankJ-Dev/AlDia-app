@@ -1,0 +1,26 @@
+:host { display: block; }
+.panel h2 { margin: 0; font-size: 19px; }
+.panel p { margin: 6px 0 12px; font-size: 14px; line-height: 1.5; }
+.status, .privacy { color: var(--aldia-primary-dark); }
+.status { font-weight: 650; }
+.notice { padding: 12px; color: #754107; background: #fff3db; border-radius: 14px; }
+.reading {
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid var(--aldia-line);
+  border-radius: 17px;
+  background: var(--aldia-surface);
+}
+h3 { margin: 0 0 4px; font-size: 15px; }
+dl { margin: 0; font-size: 14px; }
+dl div { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 6px 0; }
+dl div:not(:last-child) {
+  margin: 6px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--aldia-line);
+  border-radius: 10px;
+  background: var(--aldia-bg);
+}
+dd { margin: 0 0 0 auto; font-weight: 650; font-variant-numeric: tabular-nums; }
+ion-button { --border-radius: 14px; min-height: 46px; }
+.privacy { text-align: center; }

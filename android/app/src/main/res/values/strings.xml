@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AlDía</string>
+    <string name="title_activity_main">AlDía</string>
+    <string name="package_name">com.aldia.productividad</string>
+    <string name="custom_url_scheme">com.aldia.productividad</string>
+</resources>

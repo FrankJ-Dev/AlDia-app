@@ -1,0 +1,87 @@
+@let greetingName = (profile$ | async)?.name ?? '';
+<ion-header class="ion-no-border">
+  <ion-toolbar class="page-toolbar">
+    <div class="toolbar-row">
+      <div class="brand-mark">a<span>.</span></div>
+      <div class="toolbar-spacer"></div>
+      <app-network-indicator></app-network-indicator>
+      <div class="avatar-mini">{{ greetingName.slice(0, 1).toUpperCase() }}</div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="home-content">
+  <main class="page-shell" *ngIf="tasks$ | async as tasks">
+    <section class="greeting-block">
+      <p class="eyebrow">{{ todayLabel | titlecase }}</p>
+      <h1>Hola, {{ greetingName }}<span class="wave"></span></h1>
+      <p class="subtitle">Un paso a la vez. Hoy lo tienes.</p>
+    </section>
+
+    @let state = taskService.state$ | async;
+    @if (state === 'error') {
+      <div class="empty-state" role="alert">No se pudieron leer las tareas.
+        <ion-button (click)="taskService.load()">Reintentar</ion-button>
+      </div>
+    } @else if (state === 'loading') {
+      <p role="status">Cargando tareas…</p>
+    } @else {
+    <section class="focus-card">
+      <div class="focus-copy">
+        <span class="focus-kicker">TU DÍA, A TU RITMO</span>
+        <h2>{{ pendingCount(tasks) }} <span>{{ pendingCount(tasks) === 1 ? 'pendiente' : 'pendientes' }}</span></h2>
+        <p>{{ completedCount(tasks) }} {{ completedCount(tasks) === 1 ? 'tarea completada' : 'tareas completadas' }}</p>
+      </div>
+      <div class="progress-ring" [style.--progress]="progress(tasks) + '%'">
+        <div class="ring-inner"><strong>{{ progress(tasks) }}%</strong><span>hecho</span></div>
+      </div>
+      <div class="focus-decoration decoration-one"></div>
+      <div class="focus-decoration decoration-two"></div>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">MANTÉN EL IMPULSO</p><h2>Tu resumen</h2></div>
+      <button class="text-action" routerLink="/tabs/tasks">Ver tareas <ion-icon name="arrow-forward-outline"></ion-icon></button>
+    </section>
+    <section class="summary-grid" aria-label="Resumen de tareas">
+      <article class="summary-card">
+        <div class="summary-icon pending-icon"><ion-icon name="time-outline"></ion-icon></div>
+        <strong>{{ pendingCount(tasks) }}</strong><span>Por hacer</span>
+      </article>
+      <article class="summary-card">
+        <div class="summary-icon done-icon"><ion-icon name="checkmark-done-outline"></ion-icon></div>
+        <strong>{{ completedCount(tasks) }}</strong><span>Completadas</span>
+      </article>
+    </section>
+
+    <section class="section-heading upcoming-heading">
+      <div><p class="eyebrow">NO PIERDAS DE VISTA</p><h2>Tareas pendientes</h2></div>
+      <button class="add-small" type="button" (click)="addTask()" aria-label="Crear tarea"><ion-icon name="add-outline"></ion-icon></button>
+    </section>
+
+    @for (group of groups(tasks); track group.label) {
+      <section class="task-list">
+        <h3 class="eyebrow">{{ group.label }}</h3>
+        @for (task of group.tasks; track task.id) {
+          <app-task-card [task]="task" (toggle)="actions.toggle(task.id)" (edit)="openTask(task)" (remove)="actions.confirmRemove(task)"></app-task-card>
+        }
+      </section>
+    } @empty {
+      @if (tasks.length) {
+        <p class="empty-state">Todo al día. No tienes tareas pendientes.</p>
+      } @else {
+      <div class="empty-state">
+        <div class="empty-illustration"><ion-icon name="sunny-outline"></ion-icon></div>
+        <h3>Espacio para lo que sigue</h3>
+        <p>Añade una tarea y empieza a organizar tu día.</p>
+        <ion-button class="primary-button" (click)="addTask()"><ion-icon name="add-outline" slot="start"></ion-icon>Nueva tarea</ion-button>
+      </div>
+      }
+    }
+
+    <ion-fab class="mobile-fab" vertical="bottom" horizontal="end" slot="fixed">
+      <ion-fab-button (click)="addTask()" aria-label="Nueva tarea"><ion-icon name="add-outline"></ion-icon></ion-fab-button>
+    </ion-fab>
+    }
+  </main>
+</ion-content>

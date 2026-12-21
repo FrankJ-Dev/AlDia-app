@@ -1,0 +1,84 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="page-toolbar">
+    <div class="page-header-row">
+      <div><p class="eyebrow">EN ESTE DISPOSITIVO</p><h1>Ubicación</h1></div>
+      <app-network-indicator></app-network-indicator>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (location.state$ | async; as state) {
+    <main class="page-shell">
+      <ion-segment [value]="section" (ionChange)="changeSection($event.detail.value)" aria-label="Servicios del dispositivo">
+        <ion-segment-button value="map"><ion-label>Mapa</ion-label></ion-segment-button>
+        <ion-segment-button value="sensors"><ion-label>Sensores</ion-label></ion-segment-button>
+      </ion-segment>
+
+      @if (listenerError) {
+        <div class="notice" role="alert">
+          No se pudo preparar la detección de primer plano.
+          <ion-button fill="clear" (click)="ionViewWillEnter()">Reintentar</ion-button>
+        </div>
+      }
+      @if (section === 'map') {
+      <section class="intro">
+        <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+        <div>
+          <h2>Tu posición</h2>
+          <p>Consulta la ubicación que estima tu dispositivo. El seguimiento se detiene al salir de esta pantalla.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Estado de ubicación" role="status">
+        <dl>
+          <div><dt>Disponibilidad</dt><dd>{{ availability[state.availability] }}</dd></div>
+          <div><dt>Permiso</dt><dd>{{ permissions[state.permission] }}</dd></div>
+        </dl>
+        <p class="tracking">
+          @if (state.loading || state.tracking === 'stopping') {
+            <ion-spinner name="dots" aria-hidden="true"></ion-spinner>
+          }
+          {{ tracking[state.tracking] }}
+          @if (state.loading) { <span> · Buscando ubicación…</span> }
+        </p>
+      </section>
+
+      @if (state.error) {
+        <p class="notice" role="alert">{{ state.error.message }}</p>
+      }
+
+      @if (visible) {
+        <app-location-map [position]="state.previous ? null : state.position"></app-location-map>
+      }
+
+      <section class="card reading" aria-label="Coordenadas">
+        <h2>{{ state.previous ? 'Lectura anterior' : 'Última lectura' }}</h2>
+        @let point = state.position;
+        <dl>
+          <div><dt>Latitud</dt><dd>{{ point ? point.latitude.toFixed(6) + '°' : 'No disponible' }}</dd></div>
+          <div><dt>Longitud</dt><dd>{{ point ? point.longitude.toFixed(6) + '°' : 'No disponible' }}</dd></div>
+          <div><dt>Precisión horizontal</dt><dd>{{ point && point.accuracy !== null ? (point.accuracy | number:'1.0-2') + ' m' : 'No disponible' }}</dd></div>
+          <div><dt>Actualización</dt><dd>{{ point && point.timestamp !== null ? (point.timestamp | date:'dd/MM/yyyy HH:mm:ss') : 'No disponible' }}</dd></div>
+        </dl>
+      </section>
+
+      <ion-button expand="block" [disabled]="!active() || state.loading || state.tracking !== 'idle'" (click)="location.locate()">
+        {{ state.error && state.tracking === 'idle' ? 'Reintentar' : state.position ? 'Actualizar ubicación' : 'Obtener ubicación' }}
+      </ion-button>
+      @if (state.tracking === 'idle') {
+        <ion-button expand="block" fill="outline" [disabled]="!active() || state.loading" (click)="location.start()">
+          Iniciar seguimiento
+        </ion-button>
+      } @else {
+        <ion-button expand="block" fill="outline" [disabled]="state.tracking === 'stopping'" (click)="location.stop()">
+          {{ state.tracking === 'cleanup' ? 'Reintentar detención' : 'Detener seguimiento' }}
+        </ion-button>
+      }
+      <p class="privacy">AlDía no guarda un historial de tus ubicaciones.</p>
+      } @else if (visible) {
+        <app-motion-panel [active]="active()"></app-motion-panel>
+      }
+    </main>
+  }
+</ion-content>

@@ -1,0 +1,23 @@
+:root {
+  --aldia-primary: #2f7864;
+  --aldia-primary-dark: #235e4e;
+  --aldia-bg: #f5f7f4;
+  --aldia-surface: #ffffff;
+  --aldia-ink: #20332d;
+  --aldia-muted: #82908a;
+  --aldia-line: #e8ede9;
+
+  --ion-color-primary: #2f7864;
+  --ion-color-primary-rgb: 47, 120, 100;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #296a58;
+  --ion-color-primary-tint: #448675;
+  --ion-color-success: #438d70;
+  --ion-color-success-rgb: 67, 141, 112;
+  --ion-color-success-shade: #3b7c63;
+  --ion-color-success-tint: #56987f;
+  --ion-font-family: Inter, "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  --ion-background-color: var(--aldia-bg);
+  --ion-text-color: var(--aldia-ink);
+}

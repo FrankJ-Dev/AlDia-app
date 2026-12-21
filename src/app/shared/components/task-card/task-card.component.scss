@@ -1,0 +1,25 @@
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 12px 10px 12px 12px;
+  border: 1px solid var(--aldia-line);
+  border-radius: 17px;
+  background: var(--aldia-surface);
+  box-shadow: 0 5px 16px rgba(26, 47, 42, .035);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.task-card:active { transform: scale(.99); }
+.task-card.is-complete .task-copy h3 { color: var(--aldia-muted); text-decoration: line-through; }
+.task-card.is-complete .check-button { color: var(--aldia-primary); }
+.check-button { display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; padding: 0; border: 0; color: #b7c3bf; background: transparent; font-size: 23px; cursor: pointer; }
+.task-copy { flex: 1; min-width: 0; cursor: pointer; }
+.task-copy h3 { overflow: hidden; margin: 0 0 6px; color: var(--aldia-ink); font-size: 14px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.task-meta { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--aldia-muted); font-size: 11px; }
+.meta-separator { color: #b7c3bf; }
+.priority-marker { flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: #7ba89a; }
+.priority-marker.medium { background: #e4a247; }
+.priority-marker.high { background: #df7063; }
+.more-button { --color: #9aa8a2; margin: 0; }
